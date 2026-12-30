@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'" />
+  <title>Admin Portal | Nirmal Enterprises</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <noscript>Please turn on JavaScript to use the admin portal.</noscript>
+
+  <!-- Shown until site-config.js is filled in -->
+  <main id="setup-view" class="gate" hidden>
+    <h1>Admin portal is not connected yet</h1>
+    <p>Add your Supabase project URL and key to <code>site-config.js</code>, then upload the site again. The steps are in <code>README.md</code>.</p>
+  </main>
+
+  <main id="login-view" class="gate" hidden>
+    <h1>Nirmal Enterprises</h1>
+    <p>Sign in to the admin portal</p>
+    <form id="login-form">
+      <label>Email <input name="email" type="email" autocomplete="username" required /></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <p><a href="/">Back to website</a></p>
+  </main>
+
+  <div id="app-view" hidden>
+    <header>
+      <div class="bar">
+        <strong>Nirmal Enterprises Admin</strong>
+        <span id="who"></span>
+        <a href="/" target="_blank" rel="noopener">View website</a>
+        <button id="password-btn" type="button">Change password</button>
+        <button id="logout-btn" type="button">Sign out</button>
+      </div>
+      <nav aria-label="Admin sections">
+        <button type="button" data-tab="leads">Enquiries <span id="new-count" class="count" hidden></span></button>
+        <button type="button" data-tab="products">Vehicles</button>
+        <button type="button" data-tab="settings">Contact details</button>
+        <button type="button" data-tab="activity">Activity</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="tab-leads" hidden>
+        <div class="tools">
+          <h2>Customer enquiries</h2>
+          <input id="lead-search" type="search" placeholder="Search name, phone, model" aria-label="Search enquiries" />
+          <select id="lead-filter" aria-label="Filter by status"></select>
+          <button id="lead-export" type="button">Download CSV</button>
+          <button type="button" data-refresh>Refresh</button>
+        </div>
+        <p id="lead-summary" class="muted"></p>
+        <div id="lead-list"></div>
+      </section>
+
+      <section id="tab-products" hidden>
+        <div class="tools">
+          <h2>Vehicles</h2>
+          <button id="product-add" class="primary" type="button">Add vehicle</button>
+          <button type="button" data-refresh>Refresh</button>
+        </div>
+        <p class="muted">Changes appear on the website the next time a visitor opens it.</p>
+        <div id="product-list"></div>
+      </section>
+
+      <section id="tab-settings" hidden>
+        <h2>Contact details</h2>
+        <p class="muted">These appear across the website.</p>
+        <form id="settings-form" class="panel fields">
+          <label>Phone (10 digits) <input name="phone" inputmode="numeric" pattern="[6-9][0-9]{9}" title="10-digit mobile number" required /></label>
+          <label>WhatsApp (10 digits) <input name="whatsapp" inputmode="numeric" pattern="[6-9][0-9]{9}" title="10-digit mobile number" required /></label>
+          <label>Email <input name="email" type="email" required /></label>
+          <label>Working hours <input name="working_hours" required /></label>
+          <label class="wide">Address <input name="address" required /></label>
+          <label>City and state <input name="city_state" required /></label>
+          <label>Google Maps link <input name="maps_link" type="url" pattern="https://.+" title="A link starting with https://" required /></label>
+          <label class="wide">Map embed link
+            <input name="map_embed_url" required />
+            <small>In Google Maps: Share, then Embed a map, then Copy HTML. You can paste the whole code here.</small>
+          </label>
+          <div class="wide"><button class="primary" type="submit">Save contact details</button></div>
+        </form>
+      </section>
+
+      <section id="tab-activity" hidden>
+        <div class="tools">
+          <h2>Activity</h2>
+          <select id="activity-filter" aria-label="Filter activity">
+            <option value="">All activity</option>
+            <option>Enquiry</option><option>Vehicle</option><option>Contact details</option><option>Account</option><option>Admin user</option>
+          </select>
+          <button type="button" data-refresh>Refresh</button>
+        </div>
+        <p class="muted">Latest 200 entries. This history is recorded automatically and cannot be edited here.</p>
+        <div id="activity-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" aria-labelledby="product-title">
+    <form id="product-form" class="fields">
+      <h2 id="product-title" class="wide">Vehicle</h2>
+      <label>Brand <input name="brand" maxlength="80" required /></label>
+      <label>Model name <input name="name" maxlength="80" required /></label>
+      <label>Variant <input name="variant" placeholder="e.g. 3.7 kWh Pro Pack" /></label>
+      <label>Type <select name="category"><option value="scooter">Scooter</option><option value="bike">Bike</option></select></label>
+      <label>Ex-showroom price (₹) <input name="price" type="number" min="1" step="1" required /></label>
+      <label>Range (km) <input name="range_km" pattern="\d+(\s*[\-–]\s*\d+)?" title="A number such as 150, or a range such as 60-80" required /></label>
+      <label>Top speed (km/h) <input name="top_speed_kmh" type="number" min="0" step="any" required /></label>
+      <label>Charging time (hours) <input name="charging_time_hrs" type="number" min="0" step="any" /></label>
+      <label>Battery (kWh) <input name="battery_kwh" type="number" min="0" step="any" required /></label>
+      <label>Badge <input name="badge" placeholder="e.g. Best Seller" /></label>
+      <label>Position (lowest first) <input name="sort_order" type="number" step="1" required /></label>
+      <label>Colours, separated by commas <input name="colors" /></label>
+      <label class="wide">Highlights, one per line <textarea name="highlights" rows="4"></textarea></label>
+      <label class="wide">Photo links, one per line <textarea name="images" rows="3"></textarea></label>
+      <label class="wide">Upload photos (JPG, PNG or WebP, up to 5 MB each)
+        <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+      </label>
+      <label>Drawing accent colour <input name="accent" type="color" /></label>
+      <label>Drawing body colour <input name="body_tint" type="color" /></label>
+      <label class="check"><input name="emi_enabled" type="checkbox" /> EMI available</label>
+      <label class="check"><input name="published" type="checkbox" /> Show on website</label>
+      <p id="product-error" class="error wide" role="alert" hidden></p>
+      <div class="wide actions">
+        <button class="primary" type="submit">Save vehicle</button>
+        <button type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="password-dialog" aria-labelledby="password-title">
+    <form id="password-form">
+      <h2 id="password-title">Change password</h2>
+      <label>New password <input name="password" type="password" minlength="10" autocomplete="new-password" required /></label>
+      <small>At least 10 characters.</small>
+      <p id="password-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button class="primary" type="submit">Save password</button>
+        <button type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="notice" role="status" hidden></div>
+
+  <script src="/site-config.js"></script>
+  <script src="/vendor/supabase.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

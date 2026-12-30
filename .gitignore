@@ -1,0 +1,12 @@
+# Ignore all real customer lead exports (keep only README)
+data/leads/*
+!data/leads/README.txt
+
+# Excel temp lock files
+~$*.xlsx
+~$*.xls
+~$*.csv
+
+# OS junk
+Thumbs.db
+.DS_Store

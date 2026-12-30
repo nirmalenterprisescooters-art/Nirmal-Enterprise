@@ -1,0 +1,3 @@
+# Only the code folder goes live. Headers and redirects are in code/_headers and code/_redirects.
+[build]
+  publish = "code"
