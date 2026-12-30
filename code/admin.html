@@ -26,7 +26,41 @@
       <p id="login-error" class="error" role="alert" hidden></p>
       <button class="primary" type="submit">Sign in</button>
     </form>
-    <p><a href="/">Back to website</a></p>
+    <div class="gate-links">
+      <button id="forgot-btn" class="link-btn" type="button">Forgot password?</button>
+      <a href="/">Back to website</a>
+    </div>
+  </main>
+
+  <main id="forgot-view" class="gate" hidden>
+    <h1>Reset password</h1>
+    <p>Enter your admin email and we will send a password reset link.</p>
+    <form id="forgot-form">
+      <label>Email <input name="email" type="email" autocomplete="username" required /></label>
+      <p id="forgot-error" class="error" role="alert" hidden></p>
+      <p id="forgot-done" class="success" role="status" hidden></p>
+      <button class="primary" type="submit">Send reset link</button>
+    </form>
+    <div class="gate-links">
+      <button id="forgot-back-btn" class="link-btn" type="button">Back to sign in</button>
+      <a href="/">Back to website</a>
+    </div>
+  </main>
+
+  <main id="recovery-view" class="gate" hidden>
+    <h1>Set new password</h1>
+    <p>Choose a new password for your admin account.</p>
+    <form id="recovery-form">
+      <label>New password <input name="password" type="password" minlength="10" autocomplete="new-password" required /></label>
+      <label>Confirm new password <input name="confirm" type="password" minlength="10" autocomplete="new-password" required /></label>
+      <small>At least 10 characters.</small>
+      <p id="recovery-error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit">Save new password</button>
+    </form>
+    <div class="gate-links">
+      <button id="recovery-cancel-btn" class="link-btn" type="button">Back to sign in</button>
+      <a href="/">Back to website</a>
+    </div>
   </main>
 
   <div id="app-view" hidden>

@@ -17,6 +17,7 @@
   let leads = [];
   let products = [];
   let editingId = null;
+  let recovering = false;
 
   // ---------- Small helpers ----------
   function notify(message, bad = false) {
@@ -68,12 +69,24 @@
   }
 
   function show(view) {
-    for (const id of ['setup-view', 'login-view', 'app-view']) $(id).hidden = id !== view;
+    for (const id of ['setup-view', 'login-view', 'forgot-view', 'recovery-view', 'app-view']) $(id).hidden = id !== view;
+  }
+
+  function showRecoveryMessage(message) {
+    const el = $('forgot-done');
+    el.textContent = message || '';
+    el.hidden = !message;
+  }
+
+  function clearUrlAuthState() {
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
   }
 
   // ---------- Signing in and out ----------
   async function enter() {
+    if (recovering) return show('recovery-view');
     const { data: { session } } = await db.auth.getSession();
+    if (recovering) return show('recovery-view');
     if (!session) return show('login-view');
     if (!(await run(db.rpc('is_admin')))) {
       await db.auth.signOut({ scope: 'local' });
@@ -84,6 +97,62 @@
     show('app-view');
     await openTab(tab);
   }
+
+  $('forgot-btn').addEventListener('click', () => {
+    $('forgot-form').email.value = $('login-form').email.value.trim();
+    showError('forgot-error');
+    showRecoveryMessage('');
+    show('forgot-view');
+  });
+
+  $('forgot-back-btn').addEventListener('click', () => {
+    showError('forgot-error');
+    showRecoveryMessage('');
+    showError('login-error');
+    show('login-view');
+  });
+
+  $('forgot-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value.trim();
+    showError('forgot-error');
+    showRecoveryMessage('');
+    busy(form.querySelector('button'), async () => {
+      const { error } = await db.auth.resetPasswordForEmail(email, {
+        redirectTo: `${location.origin}/admin.html`
+      });
+      if (error) throw error;
+      showRecoveryMessage('If that email is registered, a password reset link has been sent. Check your inbox and spam folder, and open the newest email.');
+    }, err => showError('forgot-error', /rate limit|too many/i.test(err.message) ? 'Too many reset requests. Please wait a minute and try again.' : err));
+  });
+
+  $('recovery-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    const password = form.password.value;
+    showError('recovery-error');
+    if (password !== form.confirm.value) return showError('recovery-error', 'Passwords do not match.');
+    busy(form.querySelector('button'), async () => {
+      const { error } = await db.auth.updateUser({ password });
+      if (error) throw error;
+      form.reset();
+      recovering = false;
+      clearUrlAuthState();
+      try { await run(db.rpc('log_event', { kind: 'changed password' })); } catch (err) { console.warn(err); }
+      await enter();
+      if (!$('app-view').hidden) notify('Password updated.');
+    }, err => showError('recovery-error', err));
+  });
+
+  $('recovery-cancel-btn').addEventListener('click', () => busy($('recovery-cancel-btn'), async () => {
+    $('recovery-form').reset();
+    showError('recovery-error');
+    recovering = false;
+    clearUrlAuthState();
+    await db.auth.signOut({ scope: 'local' });
+    show('login-view');
+  }));
 
   $('login-form').addEventListener('submit', e => {
     e.preventDefault();
@@ -398,7 +467,35 @@
   if (!config.supabaseUrl || !config.supabaseKey) {
     show('setup-view');
   } else {
+    const hashParams = new URLSearchParams(location.hash.slice(1));
+    const queryParams = new URLSearchParams(location.search);
+    const linkError = hashParams.get('error_code') || queryParams.get('error_code') || hashParams.get('error') || queryParams.get('error');
+    const linkErrorDesc = hashParams.get('error_description') || queryParams.get('error_description');
+    if (hashParams.get('type') === 'recovery') recovering = true;
+
     db = window.supabase.createClient(config.supabaseUrl, config.supabaseKey);
-    busy(null, enter, err => { show('login-view'); showError('login-error', err); });
+    db.auth.onAuthStateChange(event => {
+      if (event === 'PASSWORD_RECOVERY') {
+        recovering = true;
+        clearUrlAuthState();
+        showError('recovery-error');
+        show('recovery-view');
+      }
+    });
+
+    if (linkError) {
+      clearUrlAuthState();
+      show('login-view');
+      showError(
+        'login-error',
+        linkError === 'otp_expired'
+          ? 'This password reset link is invalid or has expired. Click "Forgot password?" to request a new one.'
+          : (linkErrorDesc || 'Could not verify the email link. Please try again.')
+      );
+    } else if (recovering) {
+      show('recovery-view');
+    } else {
+      busy(null, enter, err => { show('login-view'); showError('login-error', err); });
+    }
   }
 })();

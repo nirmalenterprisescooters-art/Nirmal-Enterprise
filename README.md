@@ -32,7 +32,7 @@ Then open `https://YOUR-SITE.netlify.app/admin.html`, or click **Staff login** a
 - **Activity:** who changed what and when, plus sign-ins and downloads. It cannot be edited from the portal.
 
 To add another person, repeat steps 3 and 4 with their email. Give everyone their own login so the activity history is accurate.
-If someone forgets their password, reset it in Supabase under Authentication > Users.
+If someone forgets their password, they can use **Forgot password?** on the sign-in screen (make sure your live site URL is set under Supabase **Authentication > URL Configuration**), or you can reset it in Supabase under Authentication > Users.
 
 ## Deploy to Netlify
 1. Drag the `code` folder to https://app.netlify.com/drop.
