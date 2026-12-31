@@ -135,7 +135,7 @@
         </div>
         <div class="leading-tight">
           <span class="block font-display text-base font-extrabold tracking-tight text-slate-900 sm:text-lg" data-config="showroomName">Nirmal Enterprises</span>
-          <span class="block text-[11px] font-medium text-ev-700" data-config="taglineShort">EV Scooters & Bikes</span>
+          <span class="block text-[11px] font-medium text-ev-700">EV scooters, Bikes & Batteries</span>
         </div>
       </a>
 
@@ -207,17 +207,12 @@
       <div class="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:pb-24 lg:pt-20">
         <!-- Left Copy -->
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 rounded-full border border-ev-400/30 bg-ev-500/10 px-3.5 py-1.5 text-xs font-semibold text-ev-200 backdrop-blur-sm">
-            <span class="h-2 w-2 rounded-full bg-ev-400 animate-pulse"></span>
-            <span data-config="cityState">Pune, Maharashtra</span> • Multi-Brand EV Destination
-          </div>
-
-          <h1 class="mt-6 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+          <h1 class="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
             Ride the Future of <span class="bg-gradient-to-r from-ev-400 via-emerald-300 to-teal-300 bg-clip-text text-transparent">Clean Mobility</span> in India
           </h1>
 
           <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Discover India's top electric scooters and motorcycles under one roof — <span class="font-medium text-white" data-config="brandsLine">Ola, Ather, TVS iQube, Bajaj Chetak, Revolt & more</span>. Zero petrol bills, instant EMI approvals, and certified after-sales care.
+            Discover India's top electric scooters and motorcycles under one roof — <span class="font-medium text-white" data-config="brandsLine">Deltic, Revolt and Sundak</span>. Zero petrol bills, instant EMI approvals, and certified after-sales care.
           </p>
 
           <!-- CTAs -->
@@ -239,7 +234,7 @@
           <!-- Compact Metrics -->
           <div class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-700/70 pt-6">
             <div>
-              <p class="font-display text-2xl font-extrabold text-white sm:text-3xl">211<span class="text-ev-400 text-lg"> km</span></p>
+              <p class="font-display text-2xl font-extrabold text-white sm:text-3xl">190*<span class="text-ev-400 text-lg"> km</span></p>
               <p class="mt-0.5 text-xs text-slate-400">Max Range Options</p>
             </div>
             <div>
@@ -259,13 +254,13 @@
             <div class="absolute -inset-1 rounded-[2rem] bg-gradient-to-tr from-ev-500/40 via-teal-400/10 to-white/20 blur-lg opacity-70"></div>
             <div class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-b from-slate-800/80 to-slate-900/95 p-6 shadow-2xl backdrop-blur-xl">
               <!-- Top pill -->
-              <div class="flex items-center justify-between">
-                <span class="rounded-full bg-ev-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ev-300">Showroom Spotlight</span>
-                <span class="text-xs font-medium text-slate-400">100% Electric</span>
+              <div class="flex items-center justify-between gap-2">
+                <span id="spotlight-badge" class="rounded-full bg-ev-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ev-300">Showroom Spotlight</span>
+                <span id="spotlight-tag" class="text-xs font-medium text-slate-400">100% Electric</span>
               </div>
 
-              <!-- Stylized Electric Scooter Hero Illustration -->
-              <div class="my-4 animate-float">
+              <!-- Stylized Electric Scooter Hero Illustration (replaced when a photo is set in admin portal) -->
+              <div id="spotlight-media" class="my-4 animate-float">
                 <svg viewBox="0 0 420 250" class="w-full h-auto drop-shadow-[0_18px_28px_rgba(16,185,129,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modern Electric Scooter Illustration">
                   <defs>
                     <linearGradient id="heroBodyGrad" x1="60" y1="60" x2="360" y2="190" gradientUnits="userSpaceOnUse">
@@ -343,16 +338,16 @@
               <!-- Quick Floating Spec Chips -->
               <div class="grid grid-cols-3 gap-2.5 text-center">
                 <div class="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2.5">
-                  <p class="text-[11px] text-slate-400">Range</p>
-                  <p class="mt-0.5 font-display text-sm font-bold text-ev-300">Up to 195 km</p>
+                  <p id="spotlight-stat1-label" class="text-[11px] text-slate-400">Range</p>
+                  <p id="spotlight-stat1-value" class="mt-0.5 font-display text-sm font-bold text-ev-300">Up to 195 km</p>
                 </div>
                 <div class="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2.5">
-                  <p class="text-[11px] text-slate-400">Top Speed</p>
-                  <p class="mt-0.5 font-display text-sm font-bold text-white">120 km/h</p>
+                  <p id="spotlight-stat2-label" class="text-[11px] text-slate-400">Top Speed</p>
+                  <p id="spotlight-stat2-value" class="mt-0.5 font-display text-sm font-bold text-white">120 km/h</p>
                 </div>
                 <div class="rounded-xl border border-white/10 bg-white/5 px-2.5 py-2.5">
-                  <p class="text-[11px] text-slate-400">EMI Starts</p>
-                  <p class="mt-0.5 font-display text-sm font-bold text-white">₹2,499/mo</p>
+                  <p id="spotlight-stat3-label" class="text-[11px] text-slate-400">EMI Starts</p>
+                  <p id="spotlight-stat3-value" class="mt-0.5 font-display text-sm font-bold text-white">₹2,499/mo</p>
                 </div>
               </div>
             </div>
@@ -450,6 +445,9 @@
           </div>
         </div>
 
+        <!-- Brand Toggle Filter Bar (populated automatically from active vehicles) -->
+        <div id="brand-filters" class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by Brand" hidden></div>
+
         <p id="catalog-count" class="mt-4 text-xs font-medium text-slate-500">Showing all models</p>
 
         <!-- Product Grid -->
@@ -467,10 +465,7 @@
     <section id="services" class="bg-slate-900 py-16 text-white sm:py-20 lg:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-ev-400/30 bg-ev-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ev-300">
-            End-to-End Care
-          </span>
-          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Services We Provide
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -509,7 +504,7 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 class="text-sm font-bold text-slate-900">15-Minute Callback Promise</h3>
+                  <h3 class="text-sm font-bold text-slate-900">Feel free to contact us.</h3>
                   <p class="mt-0.5 text-xs text-slate-500">During showroom working hours for all test-ride & EMI quotes.</p>
                 </div>
               </div>
@@ -827,7 +822,7 @@
       whatsappDefaultText: 'Hi! I am interested in an electric two-wheeler from Nirmal Enterprises (EV Scooters & Bikes). Please share details and test ride availability.',
       email: 'sales@nirmalevmotors.example',
       workingHours: 'Mon – Sun: 9:30 AM – 8:00 PM',
-      brandsLine: 'Ola, Ather, TVS iQube, Bajaj Chetak, Revolt & Ultraviolette',
+      brandsLine: 'Deltic, Revolt and Sundak',
       mapsLink: 'https://www.google.com/maps/search/?api=1&query=Pune,Maharashtra',
       mapEmbedUrl: 'https://www.google.com/maps?q=Pune,Maharashtra&output=embed',
 
@@ -1042,6 +1037,7 @@
        4. HELPERS
        ===================================================================== */
     let currentFilter = 'all';
+    let currentBrand = 'all';
     let PRODUCTS = [...DEFAULT_PRODUCTS];
 
     function formatINR(amount) {
@@ -1225,10 +1221,78 @@
     }
 
     function getFilteredProducts() {
-      if (currentFilter === 'scooter') return PRODUCTS.filter(p => p.category === 'scooter');
-      if (currentFilter === 'bike') return PRODUCTS.filter(p => p.category === 'bike');
-      if (currentFilter === 'high-range') return PRODUCTS.filter(p => getMaxRangeNumber(p.rangeKm) >= 140);
-      return PRODUCTS;
+      let list = PRODUCTS;
+      if (currentFilter === 'scooter') list = list.filter(p => p.category === 'scooter');
+      else if (currentFilter === 'bike') list = list.filter(p => p.category === 'bike');
+      else if (currentFilter === 'high-range') list = list.filter(p => getMaxRangeNumber(p.rangeKm) >= 140);
+      if (currentBrand !== 'all') {
+        const target = currentBrand.toLowerCase();
+        list = list.filter(p => String(p.brand || '').trim().toLowerCase() === target);
+      }
+      return list;
+    }
+
+    function toggleBrandFilter(brand) {
+      const normalized = String(brand || '').trim();
+      if (!normalized || normalized.toLowerCase() === currentBrand.toLowerCase()) {
+        currentBrand = 'all';
+      } else {
+        currentBrand = normalized;
+      }
+      renderBrandFilters();
+      renderCatalog();
+    }
+
+    function renderBrandFilters() {
+      const bar = document.getElementById('brand-filters');
+      if (!bar) return;
+
+      const seen = new Map();
+      for (const p of PRODUCTS) {
+        const raw = String(p.brand || '').trim();
+        if (!raw) continue;
+        const key = raw.toLowerCase();
+        if (!seen.has(key)) seen.set(key, raw);
+      }
+      const brands = [...seen.values()].sort((a, b) => a.localeCompare(b));
+
+      if (currentBrand !== 'all' && !seen.has(currentBrand.toLowerCase())) {
+        currentBrand = 'all';
+      }
+
+      if (brands.length <= 1) {
+        bar.hidden = true;
+        bar.replaceChildren();
+        return;
+      }
+
+      bar.hidden = false;
+      const label = document.createElement('span');
+      label.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1';
+      label.textContent = 'Brand:';
+
+      const makeBtn = (text, value, isActive) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = text;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.className = isActive
+          ? 'brand-btn shrink-0 rounded-full bg-ev-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all'
+          : 'brand-btn shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:border-ev-400 hover:text-ev-700 transition-all';
+        btn.addEventListener('click', () => {
+          currentBrand = value;
+          renderBrandFilters();
+          renderCatalog();
+        });
+        return btn;
+      };
+
+      const nodes = [
+        label,
+        makeBtn('All Brands', 'all', currentBrand === 'all'),
+        ...brands.map(b => makeBtn(b, currentBrand.toLowerCase() === b.toLowerCase() ? 'all' : b, currentBrand.toLowerCase() === b.toLowerCase()))
+      ];
+      bar.replaceChildren(...nodes);
     }
 
     function stepCardImage(productId, delta) {
@@ -1293,6 +1357,7 @@
     function renderCatalog() {
       const grid = document.getElementById('product-grid');
       const countEl = document.getElementById('catalog-count');
+      renderBrandFilters();
       const items = getFilteredProducts();
 
       const labelMap = {
@@ -1301,7 +1366,8 @@
         bike: 'electric bikes',
         'high-range': 'high-range models (140+ km)'
       };
-      countEl.textContent = `Showing ${items.length} of ${PRODUCTS.length} ${labelMap[currentFilter] || 'models'}`;
+      const brandSuffix = currentBrand !== 'all' ? ` • Brand: ${currentBrand}` : '';
+      countEl.textContent = `Showing ${items.length} of ${PRODUCTS.length} ${labelMap[currentFilter] || 'models'}${brandSuffix}`;
 
       if (!items.length) {
         grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">No models match this filter right now.</div>`;
@@ -1325,7 +1391,8 @@
           <div class="flex flex-1 flex-col p-5">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-ev-700">${escapeHtml(p.brand)}</p>
+                <button type="button" data-brand-toggle="${escapeHtml(p.brand)}" aria-pressed="${String(currentBrand !== 'all' && currentBrand.toLowerCase() === String(p.brand || '').trim().toLowerCase())}" title="Filter by ${escapeHtml(p.brand)}"
+                  class="text-[11px] font-bold uppercase tracking-wider transition-colors ${currentBrand !== 'all' && currentBrand.toLowerCase() === String(p.brand || '').trim().toLowerCase() ? 'text-ev-600 underline' : 'text-ev-700 hover:underline'}">${escapeHtml(p.brand)}</button>
                 <h3 class="mt-0.5 font-display text-lg font-extrabold text-slate-900">${escapeHtml(p.name)}</h3>
                 <p class="text-xs font-medium text-slate-500">${escapeHtml(p.variant)}</p>
               </div>
@@ -1373,6 +1440,10 @@
           </div>
         </article>
       `).join('');
+
+      grid.querySelectorAll('[data-brand-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => toggleBrandFilter(btn.getAttribute('data-brand-toggle')));
+      });
     }
 
     function renderServices() {
@@ -2122,6 +2193,33 @@
       return res;
     }
 
+    function applySpotlight(s) {
+      const setText = (id, value) => {
+        if (value == null || value === '') return;
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+      setText('spotlight-badge', s.spotlight_badge);
+      setText('spotlight-tag', s.spotlight_tag);
+      setText('spotlight-stat1-label', s.spotlight_stat1_label);
+      setText('spotlight-stat1-value', s.spotlight_stat1_value);
+      setText('spotlight-stat2-label', s.spotlight_stat2_label);
+      setText('spotlight-stat2-value', s.spotlight_stat2_value);
+      setText('spotlight-stat3-label', s.spotlight_stat3_label);
+      setText('spotlight-stat3-value', s.spotlight_stat3_value);
+
+      const media = document.getElementById('spotlight-media');
+      if (!media || typeof s.spotlight_image !== 'string') return;
+      const url = s.spotlight_image.trim();
+      if (/^https:\/\//i.test(url)) {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = s.spotlight_badge || 'Showroom Spotlight';
+        img.className = 'mx-auto max-h-64 w-full rounded-2xl object-contain';
+        media.replaceChildren(img);
+      }
+    }
+
     async function loadBackendContent() {
       const [products, settings] = await Promise.allSettled([
         backendRequest('products?select=*&published=eq.true&order=sort_order,name').then(r => r.json()),
@@ -2142,6 +2240,7 @@
           mapEmbedUrl: s.map_embed_url
         });
         applyShowroomConfig();
+        applySpotlight(s);
       } else {
         console.warn('Using built-in contact details:', settings.reason);
       }

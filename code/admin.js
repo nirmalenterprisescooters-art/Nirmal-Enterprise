@@ -191,7 +191,7 @@
   });
 
   // ---------- Tabs ----------
-  const loaders = { leads: loadLeads, products: loadProducts, settings: loadSettings, activity: loadActivity };
+  const loaders = { leads: loadLeads, products: loadProducts, spotlight: loadSpotlight, settings: loadSettings, activity: loadActivity };
 
   async function openTab(name) {
     tab = name;
@@ -418,6 +418,87 @@
       notify('Vehicle saved.');
       await loadProducts();
     }, err => showError('product-error', err));
+  });
+
+  // ---------- Showroom spotlight ----------
+  function updateSpotlightPreview(url) {
+    const clean = String(url || '').trim();
+    const ok = /^https:\/\//i.test(clean);
+    $('spotlight-preview-wrap').hidden = !ok;
+    if (ok) $('spotlight-preview').src = clean;
+    else $('spotlight-preview').removeAttribute('src');
+  }
+
+  async function loadSpotlight() {
+    showError('spotlight-error');
+    const row = await run(db.from('site_settings').select('*').eq('id', 1).single());
+    const defaults = {
+      spotlight_badge: 'Showroom Spotlight',
+      spotlight_tag: '100% Electric',
+      spotlight_image: '',
+      spotlight_stat1_label: 'Range',
+      spotlight_stat1_value: 'Up to 195 km',
+      spotlight_stat2_label: 'Top Speed',
+      spotlight_stat2_value: '120 km/h',
+      spotlight_stat3_label: 'EMI Starts',
+      spotlight_stat3_value: '₹2,499/mo'
+    };
+    const missing = !('spotlight_badge' in row);
+    for (const el of $('spotlight-form').elements) {
+      if (el.name) el.value = missing ? defaults[el.name] : (row[el.name] ?? defaults[el.name] ?? '');
+    }
+    updateSpotlightPreview($('spotlight-form').spotlight_image.value);
+    if (missing) {
+      showError('spotlight-error', 'Run the Spotlight SQL update in Supabase SQL Editor once before saving.');
+    }
+  }
+
+  $('spotlight-form').spotlight_image.addEventListener('input', e => updateSpotlightPreview(e.target.value));
+
+  $('spotlight-remove-photo').addEventListener('click', () => {
+    $('spotlight-form').spotlight_image.value = '';
+    updateSpotlightPreview('');
+  });
+
+  $('spotlight-photo-input').addEventListener('change', e => {
+    const input = e.target;
+    const file = input.files && input.files[0];
+    if (!file) return;
+    showError('spotlight-error');
+    busy($('spotlight-form').querySelector('[type=submit]'), async () => {
+      input.disabled = true;
+      try {
+        const type = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
+        if (!type) throw new Error(`${file.name} is not a JPG, PNG or WebP photo.`);
+        if (file.size > 5 * 1024 * 1024) throw new Error(`${file.name} is larger than 5 MB.`);
+        const bucket = db.storage.from('vehicle-photos');
+        const path = `spotlight-${crypto.randomUUID()}.${type}`;
+        await run(bucket.upload(path, file, { contentType: file.type, cacheControl: '31536000' }));
+        const url = bucket.getPublicUrl(path).data.publicUrl;
+        $('spotlight-form').spotlight_image.value = url;
+        updateSpotlightPreview(url);
+        notify('Photo uploaded. Click Save spotlight to publish it.');
+      } finally {
+        input.disabled = false;
+        input.value = '';
+      }
+    }, err => showError('spotlight-error', err));
+  });
+
+  $('spotlight-form').addEventListener('submit', e => {
+    e.preventDefault();
+    showError('spotlight-error');
+    busy(e.submitter, async () => {
+      const row = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()]));
+      if (row.spotlight_image && !/^https:\/\//i.test(row.spotlight_image)) {
+        throw new Error('The spotlight photo link must start with https:// (or leave it blank).');
+      }
+      await runOne(db.from('site_settings').update(row).eq('id', 1));
+      await loadSpotlight();
+      notify('Spotlight saved.');
+    }, err => showError('spotlight-error', /spotlight_.*does not exist|schema cache/i.test(err.message)
+      ? 'Run the Spotlight SQL update in Supabase SQL Editor once before saving.'
+      : err));
   });
 
   // ---------- Contact details ----------

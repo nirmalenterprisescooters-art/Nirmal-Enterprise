@@ -75,6 +75,7 @@
       <nav aria-label="Admin sections">
         <button type="button" data-tab="leads">Enquiries <span id="new-count" class="count" hidden></span></button>
         <button type="button" data-tab="products">Vehicles</button>
+        <button type="button" data-tab="spotlight">Spotlight</button>
         <button type="button" data-tab="settings">Contact details</button>
         <button type="button" data-tab="activity">Activity</button>
       </nav>
@@ -101,6 +102,33 @@
         </div>
         <p class="muted">Changes appear on the website the next time a visitor opens it.</p>
         <div id="product-list"></div>
+      </section>
+
+      <section id="tab-spotlight" hidden>
+        <h2>Showroom spotlight card</h2>
+        <p class="muted">Edit the featured card shown on the right side of the homepage hero.</p>
+        <form id="spotlight-form" class="panel fields">
+          <label>Top-left badge <input name="spotlight_badge" maxlength="40" placeholder="Showroom Spotlight" required /></label>
+          <label>Top-right label <input name="spotlight_tag" maxlength="40" placeholder="100% Electric" required /></label>
+          <label class="wide">Spotlight photo link (optional)
+            <input name="spotlight_image" type="url" pattern="https://.*" title="Leave blank for the default scooter drawing, or use a link starting with https://" placeholder="Leave blank to use the default scooter drawing" />
+          </label>
+          <label class="wide">Upload spotlight photo (JPG, PNG or WebP, up to 5 MB)
+            <input id="spotlight-photo-input" type="file" accept="image/jpeg,image/png,image/webp" />
+          </label>
+          <div id="spotlight-preview-wrap" class="wide spotlight-preview" hidden>
+            <img id="spotlight-preview" alt="Spotlight preview" />
+            <button id="spotlight-remove-photo" type="button">Use default scooter drawing</button>
+          </div>
+          <label>Box 1 label <input name="spotlight_stat1_label" maxlength="30" placeholder="Range" required /></label>
+          <label>Box 1 value <input name="spotlight_stat1_value" maxlength="30" placeholder="Up to 195 km" required /></label>
+          <label>Box 2 label <input name="spotlight_stat2_label" maxlength="30" placeholder="Top Speed" required /></label>
+          <label>Box 2 value <input name="spotlight_stat2_value" maxlength="30" placeholder="120 km/h" required /></label>
+          <label>Box 3 label <input name="spotlight_stat3_label" maxlength="30" placeholder="EMI Starts" required /></label>
+          <label>Box 3 value <input name="spotlight_stat3_value" maxlength="30" placeholder="₹2,499/mo" required /></label>
+          <p id="spotlight-error" class="error wide" role="alert" hidden></p>
+          <div class="wide"><button class="primary" type="submit">Save spotlight</button></div>
+        </form>
       </section>
 
       <section id="tab-settings" hidden>

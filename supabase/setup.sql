@@ -38,16 +38,37 @@ create table if not exists public.products (
 
 -- ---------- Contact details (always exactly one row) ----------
 create table if not exists public.site_settings (
-  id            integer primary key default 1 check (id = 1),
-  phone         text not null check (phone ~ '^[6-9][0-9]{9}$'),
-  whatsapp      text not null check (whatsapp ~ '^[6-9][0-9]{9}$'),
-  email         text not null,
-  address       text not null,
-  city_state    text not null,
-  working_hours text not null,
-  maps_link     text not null check (maps_link ~ '^https://'),
-  map_embed_url text not null check (map_embed_url ~ '^https://(www|maps)\.google\.com/')
+  id                    integer primary key default 1 check (id = 1),
+  phone                 text not null check (phone ~ '^[6-9][0-9]{9}$'),
+  whatsapp              text not null check (whatsapp ~ '^[6-9][0-9]{9}$'),
+  email                 text not null,
+  address               text not null,
+  city_state            text not null,
+  working_hours         text not null,
+  maps_link             text not null check (maps_link ~ '^https://'),
+  map_embed_url         text not null check (map_embed_url ~ '^https://(www|maps)\.google\.com/'),
+  spotlight_badge       text not null default 'Showroom Spotlight',
+  spotlight_tag         text not null default '100% Electric',
+  spotlight_image       text not null default '' check (spotlight_image = '' or spotlight_image ~ '^https://'),
+  spotlight_stat1_label text not null default 'Range',
+  spotlight_stat1_value text not null default 'Up to 195 km',
+  spotlight_stat2_label text not null default 'Top Speed',
+  spotlight_stat2_value text not null default '120 km/h',
+  spotlight_stat3_label text not null default 'EMI Starts',
+  spotlight_stat3_value text not null default '₹2,499/mo'
 );
+
+-- Upgrade existing databases without losing data
+alter table public.site_settings
+  add column if not exists spotlight_badge       text not null default 'Showroom Spotlight',
+  add column if not exists spotlight_tag         text not null default '100% Electric',
+  add column if not exists spotlight_image       text not null default '' check (spotlight_image = '' or spotlight_image ~ '^https://'),
+  add column if not exists spotlight_stat1_label text not null default 'Range',
+  add column if not exists spotlight_stat1_value text not null default 'Up to 195 km',
+  add column if not exists spotlight_stat2_label text not null default 'Top Speed',
+  add column if not exists spotlight_stat2_value text not null default '120 km/h',
+  add column if not exists spotlight_stat3_label text not null default 'EMI Starts',
+  add column if not exists spotlight_stat3_value text not null default '₹2,499/mo';
 
 -- ---------- Customer enquiries ----------
 create table if not exists public.leads (

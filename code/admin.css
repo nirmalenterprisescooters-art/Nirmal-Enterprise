@@ -58,6 +58,8 @@ nav button[aria-current] { color: #fff; border-color: #34d399; }
 .product img, .product .noimg { width: 84px; height: 62px; object-fit: contain; border-radius: 8px; background: #f1f5f9; flex: none; }
 .product .noimg { display: grid; place-items: center; color: #475569; font-size: .75rem; }
 .product .info { flex: 1; min-width: 0; }
+.spotlight-preview { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .75rem; border-radius: 10px; background: #0f172a; }
+.spotlight-preview img { max-height: 140px; max-width: 240px; object-fit: contain; border-radius: 8px; }
 .tag { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; background: #e2e8f0; }
 .changes { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .88rem; color: #334155; overflow-wrap: anywhere; }
 
